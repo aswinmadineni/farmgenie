@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Disease Detection</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4fff4;
+}
+
+/* Navbar */
+nav{
+    background:#198754;
+    color:white;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    font-size:28px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* Main Section */
+.container{
+    width:90%;
+    max-width:550px;
+    background:white;
+    margin:60px auto;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.container h1{
+    color:#198754;
+    margin-bottom:15px;
+}
+
+.container p{
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* Upload */
+input[type="file"]{
+    margin:20px 0;
+    padding:10px;
+    width:100%;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* Buttons */
+button{
+    background:#198754;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#146c43;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#198754;
+    font-weight:bold;
+}
+
+/* Result Box */
+.result-box{
+    margin-top:30px;
+    padding:20px;
+    background:#f8fff8;
+    border-radius:10px;
+    border:1px solid #d4edda;
+    text-align:left;
+}
+
+.result-box h2{
+    color:#198754;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.result-box p{
+    font-size:18px;
+    margin-bottom:10px;
+    color:#222;
+}
+
+.result-box ul{
+    margin-left:20px;
+    margin-bottom:10px;
+}
+
+.result-box li{
+    margin-bottom:5px;
+}
+
+/* Footer */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:60px;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <h2>Smart Agriculture</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/detect/">Detect</a></li>
+        <li><a href="/fertilizer/">Fertilizer</a></li>
+        <li><a href="/recommend/">Crops</a></li>
+        <li><a href="/contact/">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Plant Disease Detection</h1>
+    <p>Upload a plant leaf image to identify disease instantly.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <input type="file" name="image" required><br>
+
+        <button type="submit">Predict Disease</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+
+        <h2>Prediction Result</h2>
+
+        <p><strong>Disease:</strong> {{ result.disease }}</p>
+
+        <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+
+        <p><strong>Status:</strong> {{ result.message }}</p>
+
+        <p><strong>Recommended Fertilizers:</strong></p>
+
+        <ul>
+            {% for fertilizer in result.fertilizers %}
+                <li>{{ fertilizer }}</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Tips:</strong> {{ result.tips }}</p>
+
+    </div>
+    {% endif %}
+
+    <a href="/" class="back-btn">← Back to Home</a>
+
+</div>
+
+<footer>
+    <p>©️ 2026 Smart Agriculture Project</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fertilizer Guide</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4fff4;
+}
+
+/* Navbar */
+nav{
+    background:#198754;
+    color:white;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    font-size:28px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* Main */
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:50px auto;
+}
+
+.container h1{
+    text-align:center;
+    color:#198754;
+    margin-bottom:15px;
+}
+
+.container p{
+    text-align:center;
+    color:#555;
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:280px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#198754;
+    margin-bottom:15px;
+}
+
+.card p{
+    text-align:left;
+    font-size:16px;
+    margin:8px 0;
+    line-height:1.5;
+    color:#333;
+}
+
+/* Footer */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:50px;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <h2>Smart Agriculture</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/detect/">Detect</a></li>
+        <li><a href="/fertilizer/">Fertilizer</a></li>
+        <li><a href="/recommend/">Crops</a></li>
+        <li><a href="/contact/">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Fertilizer Guide</h1>
+    <p>Recommended fertilizers for healthy crop growth.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Urea</h3>
+            <p>Used for nitrogen supply.</p>
+            <p>Best for leafy crop growth.</p>
+        </div>
+
+        <div class="card">
+            <h3>DAP</h3>
+            <p>Rich in phosphorus.</p>
+            <p>Supports root development.</p>
+        </div>
+
+        <div class="card">
+            <h3>NPK 20:20:20</h3>
+            <p>Balanced nutrients.</p>
+            <p>Useful for general crop growth.</p>
+        </div>
+
+        <div class="card">
+            <h3>Potash</h3>
+            <p>Improves fruit quality.</p>
+            <p>Helps disease resistance.</p>
+        </div>
+
+        <div class="card">
+            <h3>Organic Compost</h3>
+            <p>Improves soil fertility.</p>
+            <p>Eco-friendly option.</p>
+        </div>
+
+        <div class="card">
+            <h3>Micronutrient Mix</h3>
+            <p>Corrects zinc/iron deficiency.</p>
+            <p>Improves plant health.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Agriculture Project</p>
+</footer>
+
+</body>
+</html>
